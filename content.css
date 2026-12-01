@@ -1,0 +1,7 @@
+/* Hide the page until we know whether the current chat is locked,
+   and keep it hidden while it is locked. */
+html.cl-pending body,
+html.cl-locked body { visibility: hidden !important; }
+
+/* Blur titles of locked chats in the sidebar and lists. */
+a[data-cl-masked] { filter: blur(6px) !important; user-select: none !important; }

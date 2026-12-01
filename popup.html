@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatLock</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <h1>ChatLock</h1>
+  </header>
+
+  <!-- First run: create a password -->
+  <section id="v-setup" hidden>
+    <h2>Create your password</h2>
+    <p class="muted">You'll use it to open locked chats and to remove locks.</p>
+    <form id="f-setup">
+      <input id="s-pw" type="password" placeholder="Password (min 4 characters)" minlength="4" autocomplete="new-password" required>
+      <input id="s-pw2" type="password" placeholder="Confirm password" autocomplete="new-password" required>
+      <button type="submit">Set password</button>
+      <p class="err" id="s-err"></p>
+    </form>
+    <p class="note">This password can't be recovered. If you forget it, removing the extension clears all locks.</p>
+  </section>
+
+  <!-- Main view -->
+  <section id="v-main" hidden>
+    <div class="card" id="current"></div>
+    <div class="row">
+      <span class="muted" id="count"></span>
+    </div>
+    <div class="actions">
+      <button class="secondary" id="b-manage">Manage locked chats</button>
+      <button class="secondary" id="b-change">Change password</button>
+    </div>
+    <p class="note">Tip: right-click any chat in the claude.ai sidebar and choose “Lock this chat”.</p>
+  </section>
+
+  <!-- Ask for password before a protected action -->
+  <section id="v-ask" hidden>
+    <h2 id="a-title">Enter password</h2>
+    <form id="f-ask">
+      <input id="a-pw" type="password" placeholder="Password" autocomplete="current-password" required>
+      <div class="actions inline">
+        <button type="button" class="secondary" data-back>Cancel</button>
+        <button type="submit">Continue</button>
+      </div>
+      <p class="err" id="a-err"></p>
+    </form>
+  </section>
+
+  <!-- Locked chats list -->
+  <section id="v-manage" hidden>
+    <div class="row"><h2>Locked chats</h2><button class="link" data-back>Back</button></div>
+    <ul id="list"></ul>
+  </section>
+
+  <!-- Change password -->
+  <section id="v-change" hidden>
+    <h2>Change password</h2>
+    <form id="f-change">
+      <input id="c-old" type="password" placeholder="Current password" autocomplete="current-password" required>
+      <input id="c-new" type="password" placeholder="New password (min 4 characters)" minlength="4" autocomplete="new-password" required>
+      <input id="c-new2" type="password" placeholder="Confirm new password" autocomplete="new-password" required>
+      <div class="actions inline">
+        <button type="button" class="secondary" data-back>Cancel</button>
+        <button type="submit">Save</button>
+      </div>
+      <p class="err" id="c-err"></p>
+    </form>
+  </section>
+
+  <script src="lib.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
